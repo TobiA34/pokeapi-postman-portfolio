@@ -1,0 +1,33 @@
+Test ID,HTTP Method,Test Case Name,Endpoint,Expected Status Code,Expected Result,Priority,Test File,Category
+GET-001,GET,GET /pokemon/pikachu returns 200 + valid pokemon shape,/pokemon/pikachu,200,Valid Pokemon structure with name = pikachu,High,get.spec.ts,Pokemon endpoints
+GET-002,GET,GET /pokemon/25 returns 200 and matches id,/pokemon/25,200,Valid Pokemon structure with id = 25,High,get.spec.ts,Pokemon endpoints
+GET-003,GET,GET /pokemon with pagination,/pokemon?limit=10&offset=0,200,Returns paginated list with count and results array,Medium,get.spec.ts,Pokemon endpoints
+GET-004,GET,Negative: GET /pokemon/not-real returns 404,/pokemon/not-a-real-pokemon-123,404,Not Found error,Medium,get.spec.ts,Pokemon endpoints
+GET-005,GET,Negative: GET /pokemonn/pikachu returns 400,/pokemonn/pikachu,400,Bad Request error,Low,get.spec.ts,Pokemon endpoints
+GET-006,GET,GET /move/thunder-punch returns 200 + valid move shape,/move/thunder-punch,200,Valid Move structure with name = thunder-punch,High,get.spec.ts,Move endpoints
+GET-007,GET,GET /move with ID,/move/1,200,Valid Move structure with ID,Medium,get.spec.ts,Move endpoints
+GET-008,GET,GET /ability/static returns 200,/ability/static,200,Valid Ability structure with name = static,High,get.spec.ts,Ability endpoints
+GET-009,GET,GET ability from pokemon response (chained),/pokemon/pikachu -> ability URL,200,Valid Ability structure from nested URL,High,get.spec.ts,Ability endpoints
+GET-010,GET,GET /type/electric returns 200,/type/electric,200,Valid Type structure with pokemon array,Medium,get.spec.ts,Type endpoints
+POST-001,POST,POST /pokemon/pikachu returns 404 (Method Not Supported),/pokemon/pikachu,404,Method Not Supported,High,post.spec.ts,POST Method Tests
+POST-002,POST,POST /pokemon returns 404 (Method Not Supported),/pokemon,404,Method Not Supported,High,post.spec.ts,POST Method Tests
+POST-003,POST,POST /move/thunder-punch returns 404 (Method Not Supported),/move/thunder-punch,404,Method Not Supported,Medium,post.spec.ts,POST Method Tests
+POST-004,POST,POST with JSON body to /ability returns 404,/ability,404,Method Not Supported,Medium,post.spec.ts,POST Method Tests
+PUT-001,PUT,PUT /pokemon/pikachu returns 404 (Method Not Supported),/pokemon/pikachu,404,Method Not Supported,High,put.spec.ts,PUT Method Tests
+PUT-002,PUT,PUT /pokemon/25 returns 404 (Method Not Supported),/pokemon/25,404,Method Not Supported,High,put.spec.ts,PUT Method Tests
+PUT-003,PUT,PUT /move/thunder-punch returns 404 (Method Not Supported),/move/thunder-punch,404,Method Not Supported,Medium,put.spec.ts,PUT Method Tests
+PUT-004,PUT,PUT /ability/static returns 404 (Method Not Supported),/ability/static,404,Method Not Supported,Medium,put.spec.ts,PUT Method Tests
+PUT-005,PUT,PUT with empty body returns 404,/pokemon/1,404,Method Not Supported,Low,put.spec.ts,PUT Method Tests
+PATCH-001,PATCH,PATCH /pokemon/pikachu returns 404 (Method Not Supported),/pokemon/pikachu,404,Method Not Supported,High,patch.spec.ts,PATCH Method Tests
+PATCH-002,PATCH,PATCH /pokemon/25 returns 404 (Method Not Supported),/pokemon/25,404,Method Not Supported,High,patch.spec.ts,PATCH Method Tests
+PATCH-003,PATCH,PATCH /move/thunder-punch returns 404 (Method Not Supported),/move/thunder-punch,404,Method Not Supported,Medium,patch.spec.ts,PATCH Method Tests
+PATCH-004,PATCH,PATCH /ability/static returns 404 (Method Not Supported),/ability/static,404,Method Not Supported,Medium,patch.spec.ts,PATCH Method Tests
+PATCH-005,PATCH,PATCH with minimal data returns 404,/pokemon/1,404,Method Not Supported,Low,patch.spec.ts,PATCH Method Tests
+DELETE-001,DELETE,DELETE /pokemon/pikachu returns 404 (Method Not Supported),/pokemon/pikachu,404,Method Not Supported,High,delete.spec.ts,DELETE Method Tests
+DELETE-002,DELETE,DELETE /pokemon/25 returns 404 (Method Not Supported),/pokemon/25,404,Method Not Supported,High,delete.spec.ts,DELETE Method Tests
+DELETE-003,DELETE,DELETE /pokemon/1 returns 404 (Method Not Supported),/pokemon/1,404,Method Not Supported,High,delete.spec.ts,DELETE Method Tests
+DELETE-004,DELETE,DELETE /move/thunder-punch returns 404 (Method Not Supported),/move/thunder-punch,404,Method Not Supported,Medium,delete.spec.ts,DELETE Method Tests
+DELETE-005,DELETE,DELETE /ability/static returns 404 (Method Not Supported),/ability/static,404,Method Not Supported,Medium,delete.spec.ts,DELETE Method Tests
+DELETE-006,DELETE,DELETE /type/electric returns 404 (Method Not Supported),/type/electric,404,Method Not Supported,Medium,delete.spec.ts,DELETE Method Tests
+DELETE-007,DELETE,DELETE /pokemon (collection) returns 404,/pokemon,404,Method Not Supported,Low,delete.spec.ts,DELETE Method Tests
+DELETE-008,DELETE,DELETE non-existent resource returns 404,/pokemon/99999,404,Method Not Supported,Low,delete.spec.ts,DELETE Method Tests
